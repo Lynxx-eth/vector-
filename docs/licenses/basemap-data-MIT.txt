@@ -1,0 +1,3 @@
+MIT License for basemap data
+
+Similar to standard MIT.
