@@ -1,18 +1,24 @@
 {
-  "name": "vectors",
+  "name": "exposure-intelligence",
   "private": true,
   "version": "0.4.0",
   "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
-    "dev": "npm run dev --workspace=apps/web",
-    "build": "npm run build --workspace=apps/web",
-    "preview": "npm run preview --workspace=apps/web",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "e2e": "playwright test"
+    "dev": "npm run dev -w @ei/web",
+    "build": "npm run build -w @ei/web",
+    "typecheck": "npm run typecheck -w @ei/web",
+    "test": "npm run test -w @ei/web",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run test && npm run build"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
-    "vitest": "^2.1.0"
+    "@playwright/test": "1.66.1"
   }
 }
